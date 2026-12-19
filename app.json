@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "Monthmark",
+    "slug": "monthmark",
+    "scheme": "monthmark",
+    "version": "1.0.1",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#151515",
+    "platforms": [
+      "android"
+    ],
+    "icon": "./assets/icon.png",
+    "android": {
+      "package": "com.monthmark.expenses",
+      "versionCode": 2,
+      "backgroundColor": "#151515",
+      "allowBackup": false,
+      "softwareKeyboardLayoutMode": "resize",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#193D36"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#151515",
+          "image": "./assets/adaptive-icon.png",
+          "imageWidth": 180
+        }
+      ]
+    ],
+    "updates": {
+      "enabled": false
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "71dbc342-a32e-4e20-8a34-2b7e17663395"
+      }
+    }
+  }
+}

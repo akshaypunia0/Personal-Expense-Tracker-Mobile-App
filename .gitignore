@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+dist/
+android/
+*.apk
+*.aab
+*.jks
+*.keystore
+npm-debug.log*
