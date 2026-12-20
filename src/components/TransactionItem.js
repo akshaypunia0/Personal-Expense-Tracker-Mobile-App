@@ -2,6 +2,7 @@ import { Pressable, View } from 'react-native';
 import { useApp } from '../context/AppContext.js';
 import { useTheme } from '../context/ThemeContext.js';
 import { BUDGET } from '../services/validation.js';
+import { BUDGET_STYLE } from '../constants/categories.js';
 import { money } from '../utils/currency.js';
 import { formatDate } from '../utils/date.js';
 import { Icon, Txt } from './ui.js';
@@ -29,7 +30,7 @@ export default function TransactionItem({ item, onPress, last, menu = false }) {
     onPress={onPress} style={({ pressed }) => ({ minHeight: 69, paddingVertical: 9, flexDirection: 'row',
       alignItems: 'center', gap: 10, borderBottomWidth: last ? 0 : 1, borderColor: theme.line,
       opacity: pressed ? 0.7 : 1 })}>
-    <CategoryBadge icon={budget ? 'arrow-down-outline' : item.icon} color={budget ? '#28765A' : item.color} />
+    <CategoryBadge icon={budget ? 'arrow-down-outline' : item.icon} color={budget ? BUDGET_STYLE.color : item.color} />
     <View style={{ flex: 1 }}>
       <Txt numberOfLines={1} style={{ fontWeight: '800' }}>{title}</Txt>
       <Txt muted numberOfLines={1} style={{ marginTop: 4, fontSize: 12 }}>

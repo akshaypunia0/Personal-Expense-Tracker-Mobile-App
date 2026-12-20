@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../context/AppContext.js';
 import { useTheme } from '../context/ThemeContext.js';
@@ -80,11 +80,14 @@ export function Segments({ value, options, onChange, disabled }) {
 export function Screen({ children, scroll = true, bottom = false }) {
   const theme = useTheme();
   const edges = bottom ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left'];
+  const content = scroll ? <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
+    style={{ flex: 1 }} contentContainerStyle={styles.content}>{children}</ScrollView>
+    : <View style={styles.frame}>{children}</View>;
   return <SafeAreaView edges={edges} style={{ flex: 1, backgroundColor: theme.bg }}>
     <LinearGradient colors={[theme.ambient, theme.bg]} pointerEvents="none" style={styles.screenGlow} />
-    {scroll ? <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
-      contentContainerStyle={styles.content}>{children}</ScrollView>
-      : <View style={styles.frame}>{children}</View>}
+    <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={0} style={{ flex: 1 }}>
+      {content}
+    </KeyboardAvoidingView>
   </SafeAreaView>;
 }
 
@@ -173,7 +176,7 @@ export function ConfirmSheet({ visible, title, close, busy, ...actions }) {
 
 const styles = StyleSheet.create({
   frame: { flex: 1, paddingHorizontal: 20 },
-  content: { paddingHorizontal: 20, paddingTop: 15, paddingBottom: 30, gap: 18 },
+  content: { paddingHorizontal: 20, paddingTop: 10, paddingBottom: 24, gap: 12 },
   screenGlow: { position: 'absolute', top: 0, left: 0, right: 0, height: 290 },
   heading: { flexDirection: 'row', alignItems: 'center', minHeight: 46, gap: 10 },
   headingIcon: { width: 39, height: 39, alignItems: 'center', justifyContent: 'center', borderRadius: 13, borderWidth: 1 },

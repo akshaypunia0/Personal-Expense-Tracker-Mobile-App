@@ -4,7 +4,8 @@ import { router } from 'expo-router';
 import { useApp } from '../../src/context/AppContext.js';
 import { useTheme } from '../../src/context/ThemeContext.js';
 import MonthSelector from '../../src/components/MonthSelector.js';
-import TransactionItem, { CategoryBadge, transactionTitle } from '../../src/components/TransactionItem.js';
+import { CategoryBadge, transactionTitle } from '../../src/components/TransactionItem.js';
+import DayGroupCard, { groupTransactionsByDay } from '../../src/components/DayGroupCard.js';
 import { Button, Card, ConfirmActions, DataGate, Empty, Heading, Icon, IconButton, Screen, Segments, Sheet, Txt } from '../../src/components/ui.js';
 import { deleteTransaction } from '../../src/repositories/ledger.js';
 import { BUDGET, EXPENSE } from '../../src/services/validation.js';
@@ -58,12 +59,11 @@ function HistoryList({ transactions, categories, filters, setFilters }) {
       <Button label={selected?.name || 'All categories'} icon="options-outline" tone="soft"
         onPress={() => setFilterSheet(true)} style={{ minHeight: 46, flexShrink: 1 }} />
     </View>}
-    <FlatList key={type + ':' + (selected?.id ?? 'all')} style={{ flex: 1 }} data={visible}
-      contentContainerStyle={{ gap: 7, paddingHorizontal: 1, paddingTop: 2, paddingBottom: 9 }}
-      keyExtractor={item => String(item.id)} showsVerticalScrollIndicator={false}
-      renderItem={({ item }) => <Card style={{ paddingVertical: 0, paddingHorizontal: 11 }}>
-        <TransactionItem item={item} last menu onPress={() => setActiveItem(item)} />
-      </Card>}
+    <FlatList key={type + ':' + (selected?.id ?? 'all')} style={{ flex: 1 }}
+      data={groupTransactionsByDay(visible)} contentContainerStyle={{ gap: 5, paddingHorizontal: 1, paddingTop: 2, paddingBottom: 5 }}
+      keyExtractor={item => item.date} showsVerticalScrollIndicator={false}
+      renderItem={({ item: group }) => <DayGroupCard key={group.date} group={group} menu
+        onPress={activeItem => setActiveItem(activeItem)} />}
       ListEmptyComponent={<Empty icon="time-outline" title="No transactions"
         description={transactions.length ? 'Try a different filter to see more transactions.' : 'Transactions you record this month will appear here.'}
         action={transactions.length ? 'Clear filters' : 'Add transaction'}
@@ -85,7 +85,7 @@ function HistoryList({ transactions, categories, filters, setFilters }) {
       visible busy={busy} close={() => { if (!busy) closeItem(); }}>
       {deleting ? <ConfirmActions description="This entry will be removed and its monthly balance will be recalculated."
         close={closeItem} confirmLabel="Delete transaction" busy={busy} error={error} onConfirm={remove} /> : <>
-        <Card style={{ gap: 5 }}>
+        <Card style={{ gap: 3 }}>
           <Txt style={{ fontWeight: '800', fontSize: 24, color: activeItem.type === BUDGET ? theme.positive : theme.danger }}>
             {activeItem.type === BUDGET ? '+' : '−'}{money(activeItem.amount)}
           </Txt>
@@ -105,7 +105,7 @@ function HistoryList({ transactions, categories, filters, setFilters }) {
 export default function History() {
   const [filters, setFilters] = useState(all);
   return <Screen scroll={false}>
-    <View style={{ flex: 1, gap: 12, paddingTop: 15 }}>
+    <View style={{ flex: 1, gap: 8, paddingTop: 10 }}>
       <Heading title="History" icon="time-outline" action={<IconButton icon="add" label="Add transaction" filled
         onPress={() => router.navigate('/transaction/add')} />} />
       <MonthSelector />

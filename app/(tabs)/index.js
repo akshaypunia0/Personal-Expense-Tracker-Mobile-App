@@ -2,7 +2,8 @@ import { router } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import BudgetCard from '../../src/components/BudgetCard.js';
 import MonthSelector from '../../src/components/MonthSelector.js';
-import TransactionItem, { CategoryBadge } from '../../src/components/TransactionItem.js';
+import { CategoryBadge } from '../../src/components/TransactionItem.js';
+import DayGroupCard, { groupTransactionsByDay } from '../../src/components/DayGroupCard.js';
 import { Button, Card, DataGate, Empty, Heading, Icon, IconButton, Screen, SectionTitle, Txt } from '../../src/components/ui.js';
 import { useTheme } from '../../src/context/ThemeContext.js';
 import { BUDGET, EXPENSE } from '../../src/services/validation.js';
@@ -32,12 +33,12 @@ export default function Dashboard() {
         {!hasBudget && <Txt muted style={{ fontSize: 13, marginTop: -7 }}>
           Add an initial budget to track what’s left this month.
         </Txt>}
-        <View style={{ gap: 5 }}>
+        <View style={{ gap: 3 }}>
           <SectionTitle title="Recent transactions" action="View all" onPress={() => router.navigate('/history')} />
-          {recent.length ? <Card style={{ paddingVertical: 2 }}>
-            {recent.map((item, index) => <TransactionItem key={item.id} item={item} last={index === recent.length - 1}
-              onPress={() => router.navigate({ pathname: '/transaction/edit', params: { id: item.id } })} />)}
-          </Card> : <Empty icon="receipt-outline" title="Your ledger is empty"
+          {recent.length ? <View style={{ gap: 5 }}>
+            {groupTransactionsByDay(recent).map(group => <DayGroupCard key={group.date} group={group}
+              onPress={item => router.navigate({ pathname: '/transaction/edit', params: { id: item.id } })} />)}
+          </View> : <Empty icon="receipt-outline" title="Your ledger is empty"
             description="Budget additions and expenses will appear here as you record them." />}
         </View>
         {top && <Pressable accessibilityRole="button" accessibilityLabel={'Top spending category, ' + top.name + '. Open insights'}

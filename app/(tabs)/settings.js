@@ -71,7 +71,7 @@ export default function Settings() {
   const count = pendingBackup?.transactions.length;
   return <Screen>
     <Heading title="Settings" icon="settings-outline" />
-    <View style={{ gap: 7 }}>
+    <View style={{ gap: 5 }}>
       <SectionTitle title="Preferences" />
       <Card style={{ gap: 13 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
@@ -79,7 +79,7 @@ export default function Settings() {
           <Txt muted>Indian rupee (₹ INR)</Txt>
         </View>
         <View style={{ height: 1, backgroundColor: theme.line }} />
-        <View style={{ gap: 7 }}>
+        <View style={{ gap: 5 }}>
           <Txt style={{ fontWeight: '800' }}>Appearance</Txt>
           <Segments value={preferences.theme} options={Object.entries(PREFERENCES.theme)} disabled={busy}
             onChange={value => { if (value !== preferences.theme) run(() => updatePreference('theme', value)); }} />
@@ -88,7 +88,7 @@ export default function Settings() {
           icon="calendar-outline" disabled={busy} onPress={() => setDateSheet(true)} />
       </Card>
     </View>
-    <View style={{ gap: 7 }}>
+    <View style={{ gap: 5 }}>
       <SectionTitle title="Data management" />
       <Card style={{ paddingVertical: 3 }}>
         <DataAction icon="download-outline" first label="Export backup" description="Save all transactions and categories as JSON"

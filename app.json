@@ -16,7 +16,7 @@
       "versionCode": 2,
       "backgroundColor": "#151515",
       "allowBackup": false,
-      "softwareKeyboardLayoutMode": "resize",
+      "softwareKeyboardLayoutMode": "pan",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#193D36"

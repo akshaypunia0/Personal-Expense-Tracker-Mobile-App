@@ -1,3 +1,5 @@
+export const BUDGET_STYLE = { color: '#8A6D3B', icon: 'add-circle-outline' };
+
 export const CATEGORY_STYLES = [
   { color: '#A14D32', icon: 'restaurant-outline' },
   { color: '#365ABE', icon: 'bus-outline' },
@@ -13,3 +15,17 @@ export const CATEGORY_STYLES = [
 
 export const DEFAULT_CATEGORIES = ['Food', 'Travel', 'Groceries', 'Shopping', 'Bills',
   'Entertainment', 'Other'].map((name, index) => ({ name, ...CATEGORY_STYLES[index] }));
+
+export function ensureDistinctColors(rows) {
+  const used = new Set();
+  return rows.map(row => {
+    let color = row.color;
+    if (used.has(color)) {
+      const fallback = CATEGORY_STYLES.find(style => !used.has(style.color) && style.color !== color);
+      if (!fallback) return row;
+      color = fallback.color;
+    }
+    used.add(color);
+    return { ...row, color };
+  });
+}
